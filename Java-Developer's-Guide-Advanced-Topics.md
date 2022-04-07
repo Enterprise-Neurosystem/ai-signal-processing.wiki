@@ -381,8 +381,7 @@ Finally, the IClassifier implementation generally uses one or more IFeatureGramE
 A classifier builder interface, IClassifierBuilder,  is provide to enable easy re/creation of classifiers.  Each IClassifier implementation is generally responsible for create a corresponding IClassifierBuilder implementation.  
     
 ## Some Other Useful Classes
-   
-* SoundDB - provides methods to load sounds from a directory of wav files, including a metadata.csv file which provides labeling.
+
 * TrainingSetInfo - reads through an Iterable<SoundRecording> to provide information about the total time and label content.
 
 
