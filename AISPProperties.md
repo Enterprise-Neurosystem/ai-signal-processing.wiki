@@ -45,16 +45,7 @@ to compute the FFT.
 The value set must be the same for training and classification.
 Default is true.
 
-* **`feature.gram.pipeline.caching.enabled`** - dis/enables caching of intermediate results when computing spectrograms.
-This is generally useful when intermediates are common across model trainings.  This is especially the
-case for ensemble, multi-label, and two-phase but may be important in other use cases.
-Default is true.
 
-* **`feature.gram.pipeline.numlocks`** - used by the `FeatureGramExtractor `to define 
-a set of locks that are used to synchronize access to the data windows being operated 
-on and avoid duplication of effort.  Windows are assigned to the locks based
-on the window's unique identifier. Generally, this value does not need to be modified.
-Default is 128 * Number of Cores. 
 
 * **`feature.iterable.batch_size`** -
 Controls the size of the batch of data windows on which feature grams are computed and processed. 
@@ -107,15 +98,6 @@ Default is 3.
 * **`classifiers.nn.reduction_ratio`** - defines the default compression ratio when not specified in a constructor.
 This is used when the number of features exceeds the maximum list size for the model to merge features.
 Default is 0.5.
-
-####  Python-based 
-* **`classifiers.python.executable`** - defines the location and name of the python executable.
-Default is python.
-
-* **`classifiers.python.use.source`** - used for development to point the PythonClassifier at the source tree instead of AISP_HOME when 
-search for the python code base.
-Default is false.
-
 
 ### Miscellaneous
 
