@@ -372,11 +372,10 @@ Finally, the IClassifier implementation generally uses one or more IFeatureGramE
 
 * IClassifier - provides the definition of a fully trainable classifier that can perform classifications once trained.  There are many implementations of IClassifier.  Here are a few of the keys ones that operate on SensorRecordings:
     * GMMClassifier
-    * L1/Lp/EuclidianDistanceMergeNNClassifier
-    * CNNClassifier - neural network classifier
-    * EnsembleClassifier
-    * TwoPhaseClassifier - uses a first classifier to detect if the sound is within bounds of the training set and a second classifier to actually determine the label for the SensorR
-    * MultiLabelClassifier
+    * L1/Lp/EuclidianDistanceMergeKNNClassifier
+    * DCASEClassifier - a neural network
+
+
     
 A classifier builder interface, IClassifierBuilder,  is provide to enable easy re/creation of classifiers.  Each IClassifier implementation is generally responsible for create a corresponding IClassifierBuilder implementation.  
     
