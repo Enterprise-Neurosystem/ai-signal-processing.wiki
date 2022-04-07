@@ -8,10 +8,11 @@
 * [JavaScript-defined Models](https://github.ibm.com/asset-development-coc/acoustic-analyzer/wiki/Java-Script-Models)
 
 <a href="https://github.com/Enterprise-Neurosystem/ai-signal-processing/wiki/cli/sound-info.md">sound-info</a>
-[Sound info](sound-info)
-[Sound info](sound-info.md)
-[Sound info](cli/sound-info)
-[Sound info](cli/sound-info.md)
+1. [Sound info](sound-info)
+1. [Sound info](sound-info.md)
+1. [Sound info](cli/sound-info)
+1. [Sound info](cli/sound-info.md)
+1. [[cli/sound-info]]
 
 # Training Videos
 <a name="video"></a>
