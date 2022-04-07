@@ -7,7 +7,7 @@
     * [Model Evaluation Example](#ModelEvalExample)
 * [JavaScript-defined Models](https://github.ibm.com/asset-development-coc/acoustic-analyzer/wiki/Java-Script-Models)
 
-<a href="cli/sound-info.md">sound-info</a>
+<a href="https://github.com/Enterprise-Neurosystem/ai-signal-processing/wiki/cli/sound-info.md">sound-info</a>
 
 # Training Videos
 <a name="video"></a>
