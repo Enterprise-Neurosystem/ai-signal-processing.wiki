@@ -95,24 +95,6 @@ Default is 32.
 * **`classifiers.cnn.verbose`** - if set to true, then additional logging on training progress of the DCASE and CNN models will 
 be provided on standard out.  Default is false.
 
-####  Ensemble
-* **`classifiers.ensemble.kfold.verbose`** - provides verbose logging during k-fold evaluation in the ensemble classifier during training.
-Default is false.
-
-* **`classifiers.ensemble.kfold.k`** - defines the number of folds used by the ensemble classifier in evaluating models during training.
-Default is 3.
-
-* **`classifiers.ensemble.kfold.firstN`** - defines the _firstN_ value used in ensemble's k-fold evaluation of the models during training.
-Default is 1000.
-
-* **`classifiers.ensemble.kfold.maxClips`** - defines the maximum number of clips considered by ensemble's k-fold evaluation during training
-after applying firstN and Mth properties. 
-Default is 10000.
-
-* **`classifiers.ensemble.kfold.mth`** - defines the _Mth_ value used in ensemble's k-fold evaluation of the models during training.
-M defines the stride of items selecteded for inclusion in the evasluation  the firstN.
-Default is 4.
-
 #### Nearest Neighbor (KNN) 
 
 * **`classifiers.nn.max_list_size`** - defines the default maximum number of features kept in the model, when not specified in a constructor.
@@ -134,35 +116,10 @@ Default is python.
 search for the python code base.
 Default is false.
 
-### Mongo Storage
-
-
-* **`mongo.host `** -  the host name/ip address of the server running the Mongod server used to store sounds, models, cache, etc.
-Default is localhost.
-
-* **`mongo.port`** - the port on which Mongod server is running.
-Default is 27017.
-
-* **`mongo.username`** - The user name to use to access the Mongo server.
-If not set, then not authentication is required to access the Mongod server.
-Default is null.
-
-* **`mongo.password`** -  Must be set if `mongo.username` is set and defines the password
-to authenticate with the Mongod server.
-Default is null.
-
-* **`mongo.dbname`** -  the name of the database used to store sounds, models, cache, etc.  Generally, there is no reason to change this 
-unless for example you want to run two REST servers, each using a separate database. Default is `soundDB`.
-
-* **`mongo.compress.serialized-objects`** - controls whether or not serialized Java objects including models and sounds
-are compressed before being stored in mongo.  
-In one study, not compressing gets a 2x speed up in cpu performance, but sacrifices 3x in storage size (on W520 laptop with solid state drive)
-Default is true.
-
 
 ### Miscellaneous
 
-* **`com.ibm.watson.iot.sound.util.ClassFinder.classpath`** - adds 1 or more class paths to 
+* **`org.eng.aisp.util.ClassFinder.classpath`** - adds 1 or more class paths to 
 the paths searched by the utility `ClassFinder `class.  
 This class is used by the `JavaScriptFactories `class to find classes relevant to the 
 JavaScript files defining models.  In general, it does not need to be set, but
@@ -182,10 +139,5 @@ Default is true.
 * **`httputil.timeout.seconds`** - the network timeout in seconds when using the HttpUtil class to make
 http requests.  Default is 30.
 
-* **`monitored.logging.knowns`** - used by the Gateway 
-to define a comma-separated list of label values which are used to limit logging of known classifications.
-Only sounds with any of the contained label values are logged. 
-This is a bit of a hack and these values should really be defined with the Gateway UI, but 
-for expediency with one of the POCs this is the quickest way to add the ability to limit
-logging to a set of known label values.  Default is null so that all knowns are logged.
+
 
