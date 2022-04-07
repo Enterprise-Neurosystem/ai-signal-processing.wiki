@@ -15,11 +15,10 @@ In addition, to data set insights, it may be useful to use a brute force mechani
 * Feature Gram Extraction Parameters
     * subwindow size (defined in msec)
     * window hop size (defined in msec)
-    * [Feature](Features) (i.e. FFT, MFCC, MFFB, etc) 
-    * [Feature Processor](FeatureProcessors) (e.g. DeltaFeatureProcessor)
-* [Algorithms](Algorithms) - (GMM, LpNN, CNN, DCASE, etc)
+    * Features (e.g., FFT, MFCC, MFFB, etc) 
+    * Feature Processor (e.g., DeltaFeatureProcessor)
+* Algorithms (e.g., GMM, LpNN, CNN, DCASE, etc)
 
-The parameters for each of these are best discussed in the JavaDoc for each of the corresponding classes.  Use the links above to find specific entries in the Javadoc.
 
 Finally, most models benefit from a balanced training set (i.e., equal numbers of samples/duration for each label value).  The `train` and `evaluate` CLI tools allow for balancing training data.  
 
