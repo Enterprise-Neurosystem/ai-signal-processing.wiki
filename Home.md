@@ -7,9 +7,6 @@ Welcome to the acoustic-analyzer wiki! Information is organized as follows:
     * [GPU Setup](GPUSetup)
 * Developer's Guide 
     * [Model/Classifier Definition](Classifier-Definition)
-         * [Features](Features)
-         * [Feature Processors](FeatureProcessors)
-         * [Algorithms](Algorithms)
     * [Model Tuning](ModelTuning)
     * Java Developer's Guide
          * [Quick Start](java-developer's-guide-quick-start)
