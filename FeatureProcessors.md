@@ -1,3 +1,0 @@
-Feature processor provide an opportunity to apply transforms to the whole spectogram.  This might be useful for example to scale the 2-d matrix of features vs time across time and feature.  The IFeatureProcessor](https://pages.github.ibm.com/IoT-Sound/iot-sound/com/ibm/watson/iot/sound/feature/processor/IFeatureProcessor.html) defines requirements for a feature processor of which there is one primary implementation
-
-* [Delta Feature Processor](https://pages.github.ibm.com/IoT-Sound/iot-sound/com/ibm/watson/iot/sound/feature/processor/vector/DeltaFeatureProcessor.html#DeltaFeatureProcessor-int-double:A-com.ibm.watson.iot.sound.feature.processor.vector.DeltaFeatureProcessor.ScaleMethod-boolean-)

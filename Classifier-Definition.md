@@ -27,8 +27,3 @@ components as follows:
       (velocity and/or acceleration) over the spectrogram.
 1. IClassifier - defines an algorithm that can be trained and provide classification.
 
-Next, use the links below to get further details:
-
-   * [Features](Features)
-   * [Feature Processors](FeatureProcessors)
-   * [Algorithms](Algorithms)
