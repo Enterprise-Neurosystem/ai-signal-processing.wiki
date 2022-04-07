@@ -7,13 +7,6 @@
     * [Model Evaluation Example](#ModelEvalExample)
 * [JavaScript-defined Models](https://github.ibm.com/asset-development-coc/acoustic-analyzer/wiki/Java-Script-Models)
 
-<a href="https://github.com/Enterprise-Neurosystem/ai-signal-processing/wiki/cli/sound-info.md">sound-info</a>
-1. [Sound info](sound-info)
-1. [Sound info](sound-info.md)
-1. [Sound info](cli/sound-info)
-1. [Sound info](cli/sound-info.md)
-1. [[cli/sound-info]]
-
 # Training Videos
 <a name="video"></a>
 The following _videos_ are available.
@@ -75,12 +68,12 @@ Any of the command line tools that read labeled sounds from the file system, gen
 The following tools, in rough order of usage, are available from the aisp-core project:
 
 * [sound-info](sound-info) - shows summary information about labeled data from 1 or more metadata.csv files.
-* [evaluate](cli/evaluate) - get the accuracy for a model including confusion matrix.
-* [train](cli/train) - trains a model local or remotely on local sounds or those stored in a server.
-* [classify](cli/classify) - enables classification of a sound against a trained model. Can be run as a server or continuous  sound monitor.
-* [audacity2metadata](cli/audacity2metadata) - converts Audacity label files to metadata format used by the tool.s 
-* [capture](cli/capture) - records sounds from the environment and stores them locally or in a server.
-* [ls-models](cli/ls-models) - list the model identifiers recognized by the other command line tools.
+* [evaluate](evaluate) - get the accuracy for a model including confusion matrix.
+* [train](train) - trains a model local or remotely on local sounds or those stored in a server.
+* [classify](classify) - enables classification of a sound against a trained model. Can be run as a server or continuous  sound monitor.
+* [audacity2metadata](audacity2metadata) - converts Audacity label files to metadata format used by the tool.s 
+* [capture](capture) - records sounds from the environment and stores them locally or in a server.
+* [ls-models](ls-models) - list the model identifiers recognized by the other command line tools.
 * cut-sounds - extracts fixed size segments from 1 or more sound files.
 * model-info - loads a model from disk and displays its contents.
 
