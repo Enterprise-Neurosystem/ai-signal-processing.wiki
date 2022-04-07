@@ -25,23 +25,19 @@ Acquire the aisp-core-main-0.0.1-SNAPSHOT.zip.   This can be found in the aisp-c
 1. Install one of Java 8 through 14 (15 does not include Nashorn, which we require) JDK including javadoc.
    * Setting JAVA_HOME or adding javadoc to the path is required.
 1. cd SOMEDIR
-1. unzip .../aisp-core-main-0.0.1-SNAPSHOT.zip to create a directory tree rooted at the directory `caa`.
+1. unzip .../aisp-core-main-0.0.1-SNAPSHOT.zip to create a directory tree rooted at the directory `aisp`.
 1. Set AISP_HOME and the PATH environment variables
     * On Windows 
-        1. set AISP_HOME=%SOMEDIR%\caa
+        1. set AISP_HOME=%SOMEDIR%\aisp
         1. set PATH=%PATH%;%AISP_HOME%\bin
     * On Linux
-        1. export AISP_HOME=$SOMEDIR/caa
+        1. export AISP_HOME=$SOMEDIR/aisp
         1. export PATH=$AISP_HOME/bin:$PATH
 1. Optional steps
     1. Enable GPUs on linux
-        * Run `sudo setup-caa -gpu` to configure the run-time to have access to the GPU drivers and libraries
+        * Run `sudo setup-aisp -gpu` to configure the run-time to have access to the GPU drivers and libraries
         * Note however, that using the GPUs requires 
-            * Using the python models and the `setup-caa -python` command above, or
             * Using the DCASE model from the GPU build of the zip file.
-    1. If you will be storing sounds in mongo (generally not needed unless running the servers), then...
-        * Install from https://github.ibm.com/asset-development-coc/acoustic-analyzer-wiki/wiki/Runtime-Set-Up-&-Config.
-        * Start mongod (first time may require creating /data/db directory)
 
 Now you should have access to the command line tools.  Try executing `train -help` and verify that you get the help text.
 
