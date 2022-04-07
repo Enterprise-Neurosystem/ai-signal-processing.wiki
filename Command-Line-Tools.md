@@ -68,7 +68,7 @@ Any of the command line tools that read labeled sounds from the file system, gen
 
 The following tools, in rough order of usage, are available from the aisp-core project:
 
-* [sound-info](cli/sound-info) - shows summary information about labeled data from 1 or more metadata.csv files.
+* [sound-info](sound-info) - shows summary information about labeled data from 1 or more metadata.csv files.
 * [evaluate](cli/evaluate) - get the accuracy for a model including confusion matrix.
 * [train](cli/train) - trains a model local or remotely on local sounds or those stored in a server.
 * [classify](cli/classify) - enables classification of a sound against a trained model. Can be run as a server or continuous  sound monitor.
