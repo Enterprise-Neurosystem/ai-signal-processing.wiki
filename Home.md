@@ -7,13 +7,12 @@ Welcome to the acoustic-analyzer wiki! Information is organized as follows:
     * [Memory Considerations](MemoryConsiderations)
     * [GPU Setup](GPUSetup)
 * Developer's Guide 
+    * [IDE Set up](IDE-Set-Up)
+    * [Quick Start](java-developer's-guide-quick-start)
     * [Model/Classifier Definition](Classifier-Definition)
     * [Model Tuning](ModelTuning)
-    * Java Developer's Guide
-         * [Quick Start](java-developer's-guide-quick-start)
-         * [Advanced Topics](java-developer's-guide-advanced-topics)
-    * [IDE Set up](IDE-Set-Up)
-
+    * [Advanced Topics](java-developer's-guide-advanced-topics)
+    
 
 
 
