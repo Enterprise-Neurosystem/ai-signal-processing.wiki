@@ -1,11 +1,11 @@
 # Table Of Contents
 * [Train/Classify Pipeline](#pipeline)
+* [The Java Object Model](#objectmodel)
+    * [Java doc](https://enterprise-neurosystem.github.io/ai-signal-processing/)
 * [Implementing a Classifier](#classifier)
     * [Simple Classifier](#simpleclassifier)
     * [Fixable Classifier for the Edge](#fixableclassifier)
 * [Exporting Features](#exportingfeatures)
-* [The Java Object Model](#objectmodel)
-* [Java doc](https://enterprise-neurosystem.github.io/ai-signal-processing/)
 
 ***
 
@@ -38,6 +38,75 @@ The steps taken by the FeatureGramExtractor are as follows.
 <p align="center">
 <img src="images/TrainClassifyPipeline.JPG"  width="100%"/>
 </p> 
+
+<a name="objectmodel"></a>
+# The Java Object Model
+The Java framework provided by the aisp-core projects is based on a few key classes and interfaces as follows:
+* IDataWindow - defines a window of time containing a generic data type within that window.  Data windows have a start and stop time, sampling rate and allow the computation of sub-windows.
+    * DoubleWindow is an IDataWindow implementation that uses has a vector of double values for its data type.
+    * SoundClip is a DoubleWindow supporting raw PCM audio data.
+* ILabeledDataWindow - defines a pairing of an IDataWindow with a set of labels represented in a Java Properties instance.
+    * SensorRecording is an ILabeledDataWindow that uses DoubleWindow (i.e. a double[] for its data in the window).
+    * SoundRecording is a SensorRecording that further uses a SoundClip.
+    
+<img src="images/DataWindowModel.JPG" align="right" width="40%"/>
+
+This basic model gives us the ability to represent and model any sort of data that might be captured in a window of time.  For now we have focused on vectors of scalar data as the data within a window, but nothing requires this in the model.
+
+Now that we have a data model we can start to define the classification mechanisms used on a set of training data and or an unlabeled data window to be classified.  The training and classification process is represented below.
+
+<p align="center">
+<img src="images/TrainClassifyProcess.JPG"  width="75%"/>
+</p>
+
+Data windows are passed through a feature creation process to develop a set of relevant data on which the classifier is trained and makes classification predictions.  Features are generally smaller than the original data but contain important information on which decisions can be made.  In the sound/vibration space the frequency spectrum is an important feature element.  
+
+<img src="images/FeatureModel.JPG" align="right" width="40%"/>   
+
+To represent out features we define the following Java classes:
+ 
+* IFeature - an empty extension of IDataWindow to provide type distinction.  
+    * DoubleFeature - an implementation that uses a vector of doubles as its data type.
+* ILabeledFeature - a pairing of an IFeature with a set of labels (again a Java Properties object).
+    * LabeledFeature - an simple generic  implementation
+
+Features may be computed over the whole data window or the window may be broken into sub-windows with features extracted from the sub-windows.  This leads to the next level of detail depicted in the following picture.
+
+<p align="center">
+<img src="images/FeatureExtractionDetail.JPG"  width="75%"/>
+</p>
+ 
+ We identify two distinct steps in the feature development process after optional sub-windowing of the data window. A process called <i>feature extraction</i> is applied to each sub-window resulting in an array of features (aka spectrogram).  Feature extraction operates only on each sub-window of data.  Examples of feature extraction are FFT and MFCC.  Next, this array of features is operated on in aggregate by  <i>feature processing</i> step.  The feature processing step is able to address the whole spectrogram and perform processing across all sub-features.  The following Java classes are in place to represent this processes:
+
+<img src="images/FeatureExtractionModel.JPG" align="right"  width="50%"/>    
+    
+* IFeatureExtractor - a simple interface defining the a function that computes a feature from a data window.  This is a generic type and allows for data of any time on the data window and feature result.  Some specific feature extractors mapping double[] to double[] include the following:
+    * FFTFeatureExtractor  
+    * MFCCFeatureExtractor 
+* IFeatureProcessor - defines the processing of the array of sub-features (i.e. spectrogram) to produce a new spectrogram.
+    * DeltaFeatureProcessor - provides the ability to take deltas (differences) between adjacent features and append them to the spectrogram.
+    * NormalizingFeatureProcessor - allows for features be scaled or zero-biased in either or both the feature and time dimensions.
+
+The IFeatureExtractor and IFeatureProcessor and a sub-windowing definitions are are combined into an IFeatureGramExtractor which, which ultimately is associated with an algorithm/classifier instance.
+
+<p align="center">
+<img src="images/FeatureGramExtractor.JPG"    width="50%"/>   
+</p>
+
+Finally, the IClassifier implementation generally uses one or more IFeatureGramExtractor instances to process the training data and data to be classified.  
+
+<p align="center">
+<img src="images/ClassifierModel.JPG"   width="75%"/>  
+</p>
+
+* IClassifier - provides the definition of a fully trainable classifier that can perform classifications once trained.  There are many implementations of IClassifier.  Here are a few of the keys ones that operate on SensorRecordings:
+    * GMMClassifier
+    * L1/Lp/EuclidianDistanceMergeKNNClassifier
+    * DCASEClassifier - a neural network
+
+
+    
+A classifier builder interface, IClassifierBuilder,  is provide to enable easy re/creation of classifiers.  Each IClassifier implementation is generally responsible for create a corresponding IClassifierBuilder implementation.  
 
 <a name="classifier"></a>
 # Implementing a Classifier
@@ -310,74 +379,7 @@ The output format is a header-less CSV (comma-separate value) file with each col
 * Column 4: List of labels associated with this feature - a semi-colon separated list of name=value pairs.  These will be the same for all windows with the same index (from column 1). Windows with different window indexes need not have the same set of label names.
 * Column 5-N: Double-valued features extracted from the window, where N is fixed within a CSV file.
 
-<a name="objectmodel"></a>
-# The Java Object Model
-The Java framework provided by the aisp-core projects is based on a few key classes and interfaces as follows:
-* IDataWindow - defines a window of time containing a generic data type within that window.  Data windows have a start and stop time, sampling rate and allow the computation of sub-windows.
-    * DoubleWindow is an IDataWindow implementation that uses has a vector of double values for its data type.
-    * SoundClip is a DoubleWindow supporting raw PCM audio data.
-* ILabeledDataWindow - defines a pairing of an IDataWindow with a set of labels represented in a Java Properties instance.
-    * SensorRecording is an ILabeledDataWindow that uses DoubleWindow (i.e. a double[] for its data in the window).
-    * SoundRecording is a SensorRecording that further uses a SoundClip.
-    
-<img src="images/DataWindowModel.JPG" align="right" width="40%"/>
 
-This basic model gives us the ability to represent and model any sort of data that might be captured in a window of time.  For now we have focused on vectors of scalar data as the data within a window, but nothing requires this in the model.
-
-Now that we have a data model we can start to define the classification mechanisms used on a set of training data and or an unlabeled data window to be classified.  The training and classification process is represented below.
-
-<p align="center">
-<img src="images/TrainClassifyProcess.JPG"  width="75%"/>
-</p>
-
-Data windows are passed through a feature creation process to develop a set of relevant data on which the classifier is trained and makes classification predictions.  Features are generally smaller than the original data but contain important information on which decisions can be made.  In the sound/vibration space the frequency spectrum is an important feature element.  
-
-<img src="images/FeatureModel.JPG" align="right" width="40%"/>   
-
-To represent out features we define the following Java classes:
- 
-* IFeature - an empty extension of IDataWindow to provide type distinction.  
-    * DoubleFeature - an implementation that uses a vector of doubles as its data type.
-* ILabeledFeature - a pairing of an IFeature with a set of labels (again a Java Properties object).
-    * LabeledFeature - an simple generic  implementation
-
-Features may be computed over the whole data window or the window may be broken into sub-windows with features extracted from the sub-windows.  This leads to the next level of detail depicted in the following picture.
-
-<p align="center">
-<img src="images/FeatureExtractionDetail.JPG"  width="75%"/>
-</p>
- 
- We identify two distinct steps in the feature development process after optional sub-windowing of the data window. A process called <i>feature extraction</i> is applied to each sub-window resulting in an array of features (aka spectrogram).  Feature extraction operates only on each sub-window of data.  Examples of feature extraction are FFT and MFCC.  Next, this array of features is operated on in aggregate by  <i>feature processing</i> step.  The feature processing step is able to address the whole spectrogram and perform processing across all sub-features.  The following Java classes are in place to represent this processes:
-
-<img src="images/FeatureExtractionModel.JPG" align="right"  width="50%"/>    
-    
-* IFeatureExtractor - a simple interface defining the a function that computes a feature from a data window.  This is a generic type and allows for data of any time on the data window and feature result.  Some specific feature extractors mapping double[] to double[] include the following:
-    * FFTFeatureExtractor  
-    * MFCCFeatureExtractor 
-* IFeatureProcessor - defines the processing of the array of sub-features (i.e. spectrogram) to produce a new spectrogram.
-    * DeltaFeatureProcessor - provides the ability to take deltas (differences) between adjacent features and append them to the spectrogram.
-    * NormalizingFeatureProcessor - allows for features be scaled or zero-biased in either or both the feature and time dimensions.
-
-The IFeatureExtractor and IFeatureProcessor and a sub-windowing definitions are are combined into an IFeatureGramExtractor which, which ultimately is associated with an algorithm/classifier instance.
-
-<p align="center">
-<img src="images/FeatureGramExtractor.JPG"    width="50%"/>   
-</p>
-
-Finally, the IClassifier implementation generally uses one or more IFeatureGramExtractor instances to process the training data and data to be classified.  
-
-<p align="center">
-<img src="images/ClassifierModel.JPG"   width="75%"/>  
-</p>
-
-* IClassifier - provides the definition of a fully trainable classifier that can perform classifications once trained.  There are many implementations of IClassifier.  Here are a few of the keys ones that operate on SensorRecordings:
-    * GMMClassifier
-    * L1/Lp/EuclidianDistanceMergeKNNClassifier
-    * DCASEClassifier - a neural network
-
-
-    
-A classifier builder interface, IClassifierBuilder,  is provide to enable easy re/creation of classifiers.  Each IClassifier implementation is generally responsible for create a corresponding IClassifierBuilder implementation.  
     
 ## Some Other Useful Classes
 
