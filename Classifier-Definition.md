@@ -16,7 +16,7 @@ A model/classifier is made up of the following:
 </p> 
 
 
-If defining your own classifiers (e.g., with JavaScript, see [details](Java-Script-Models) then it is helpful to be familiar with the [Java interfaces/classes](https://pages.github.ibm.com/IoT-Sound/iot-sound/) associated with these
+If defining your own classifiers (e.g., with JavaScript, see [details](Java-Script-Models) then it is helpful to be familiar with the Java interfaces/classes associated with these
 components as follows:
 
 1. IDataWindow and ILabeledDataWindow - holds the the time series segment (e.g., sound, vibration) and labels in the case of the latter.
