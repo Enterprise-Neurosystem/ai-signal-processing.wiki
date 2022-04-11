@@ -42,8 +42,8 @@ labels attached to the signal segment.  In the case of inferencing/classify, the
 The framework currently includes both shallow (KNN and GMM) and deep (CNN, DCASE, MVI) classifiers.  An anomaly detection framework is also available.
 
 ### Classifiers
-Classifiers are trained to learn the mapping of featuregrams to label values.  Once trained, a classifier can then produce a label value from an unlabeled featuregram.  
-Classifiers can be categorized as either shallow or deep.  Shallow models are generally fast to train (less then 1% of the total training data length for 44 khz sample rate) 
+Classifiers are trained to learn the mapping of featuregrams to label values.  Once trained, a classifier can then produce a label value from an unlabeled featuregram. 
+Classifiers can be categorized as either shallow or deep.  Shallow models are generally fast to train (less then 1% of the total training data length for 44 khz sample rate)
 and do not build deep understand/relationships of the features.  Deep models generally take anywhere from 25% to 200% of the training data length to train and use much more 
 feature analysis.  These are generally neural network based models which can benefit from GPU acceleration.  Implementations are discussed in the following sections and 
 details of the default configurations can be seen with the `ls-models` CLI (e.g. `ls-models gmm`).  Note that some classifiers (non-anomaly detectors) will produce
@@ -53,8 +53,8 @@ the empty string ("") as the classification value if the model identifies the sa
 Shallow models are quick to train and can provide acceptable accuracy.
 
 ##### Nearest Neighbor (*knn)
-The KNN accumulated feature grams and at inference/classification time finds the training feature gram that is closest to the sample featuregram and applies the associated label.  
-Various distance metrics (Lp, L1 and Euclidian) are available.  The `lpknn` averages featuregrams through time so that a distances are computed between features.  
+The KNN accumulated feature grams and at inference/classification time finds the training feature gram that is closest to the sample featuregram and applies the associated label.
+Various distance metrics (Lp, L1 and Euclidian) are available.  The `lpknn` averages featuregrams through time so that a distances are computed between features.
 This avoids issues with time shifting.  The KNN implementations also have the ability to declare outliers using the empty string ("") classification value.
 
 ##### Gaussian Mixture Model (gmm)
@@ -68,7 +68,7 @@ featuregram to learn and classify samples.  It can benefit from GPU-acceleration
  
 ##### DCASE (DCASE)
 This is an extension of the CNN model that implements the network that won the 
-<a href="https://dcase.community/challenge2018/task-monitoring-domestic-activities-results">DCASE 2018 Task 5</a> competition. 
+<a href="https://dcase.community/challenge2018/task-monitoring-domestic-activities-results">DCASE 2018 Task 5</a> competition.
 
 ##### Maximo Visual Inspection (mvi) 
 This implementation provides a bridge to a 
