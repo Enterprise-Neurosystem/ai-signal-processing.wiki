@@ -64,7 +64,7 @@ to the training data.  The outlier classification value is the empty string "".
 Deep models are generally neural network based and require 10x ore more training time.  Classification times of current implementation are comparable to the shallow models.
 
 ##### Convolutional Neural Network (cnn)
-This is a <a href"https://deeplearning4j.konduit.ai/multi-project/tutorials/quickstart">Deep Learning 4 Java</a>-based algorithm that convolves feature values through the 
+This is a <a href="https://deeplearning4j.konduit.ai/multi-project/tutorials/quickstart">Deep Learning 4 Java</a>-based algorithm that convolves feature values through the 
 featuregram to learn and classify samples.  It can benefit from GPU-acceleration during training.
  
 ##### DCASE (DCASE)
@@ -73,7 +73,7 @@ This is an extension of the CNN model that implements the network that one the
 
 ##### Maximo Visual Inspection (mvi) 
 This implementation provides a bridge to a 
-<a href"https://developer.ibm.com/components/maximo-visual-inspection/">Maximo Visual Inspection</a> server to upload featuregrams as images, 
+<a href="https://developer.ibm.com/components/maximo-visual-inspection/">Maximo Visual Inspection</a> server to upload featuregrams as images, 
 train a GoogLeNet model and perform classifications.  
 See the [MVI](MVI) page for how to connect to the MVI server.
 
