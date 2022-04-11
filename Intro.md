@@ -43,11 +43,11 @@ The framework currently includes both shallow (KNN and GMM) and deep (CNN, DCASE
 
 ### Classifiers
 Classifiers are trained to learn the mapping of featuregrams to label values.  Once trained, a classifier can then produce a label value from an unlabeled featuregram.  
-Classifiers can be categorized as either shallow or deep.  
-Shallow models are generally fast to train (less then 1% of the total training data length for 44 khz sample rate) and do not build deep understand/relationships of the features.
-Deep models generally take anywhere from 25% to 200% of the training data length to train and use much more feature analysis.  
-These are generally neural network based models which can benefit from GPU acceleration.  Implementations are discussed in the following sections and 
-details of the default configurations can be seen with the `ls-models` CLI (e.g. `ls-models gmm`).
+Classifiers can be categorized as either shallow or deep.  Shallow models are generally fast to train (less then 1% of the total training data length for 44 khz sample rate) 
+and do not build deep understand/relationships of the features.  Deep models generally take anywhere from 25% to 200% of the training data length to train and use much more 
+feature analysis.  These are generally neural network based models which can benefit from GPU acceleration.  Implementations are discussed in the following sections and 
+details of the default configurations can be seen with the `ls-models` CLI (e.g. `ls-models gmm`).  Note that some classifiers (non-anomaly detectors) will produce
+the empty string ("") as the classification value if the model identifies the sample as out-of-distribution relative to the training data.  The KNN models support this.
 
 #### Shallow Models
 Shallow models are quick to train and can provide acceptable accuracy.
@@ -55,8 +55,7 @@ Shallow models are quick to train and can provide acceptable accuracy.
 ##### Nearest Neighbor (*knn)
 The KNN accumulated feature grams and at inference/classification time finds the training feature gram that is closest to the sample featuregram and applies the associated label.  
 Various distance metrics (Lp, L1 and Euclidian) are available.  The `lpknn` averages featuregrams through time so that a distances are computed between features.  
-This avoids issues with time shifting.  The KNN implementations also have the ability to declare outliers.  Outliers are samples that are deemed to be out-of-distribution relative 
-to the training data.  The outlier classification value is the empty string "".
+This avoids issues with time shifting.  The KNN implementations also have the ability to declare outliers using the empty string ("") classification value.
 
 ##### Gaussian Mixture Model (gmm)
 
@@ -68,14 +67,13 @@ This is a <a href="https://deeplearning4j.konduit.ai/multi-project/tutorials/qui
 featuregram to learn and classify samples.  It can benefit from GPU-acceleration during training.
  
 ##### DCASE (DCASE)
-This is an extension of the CNN model that implements the network that one the 
+This is an extension of the CNN model that implements the network that won the 
 <a href="https://dcase.community/challenge2018/task-monitoring-domestic-activities-results">DCASE 2018 Task 5</a> competition. 
 
 ##### Maximo Visual Inspection (mvi) 
 This implementation provides a bridge to a 
 <a href="https://developer.ibm.com/components/maximo-visual-inspection/">Maximo Visual Inspection</a> server to upload featuregrams as images, 
-train a GoogLeNet model and perform classifications.  
-See the [MVI](MVI) page for how to connect to the MVI server.
+train a GoogLeNet model and perform classifications.  See the [MVI](MVI) page for how to connect to the MVI server.
 
 ### Anomaly Detectors
 Anomaly detection is a special case of classification in that these models produce
@@ -83,7 +81,7 @@ Anomaly detection is a special case of classification in that these models produ
 1. An anomaly score between 0 and 1, with a greater value indicating a higher likelihood of being an anomaly.
 1. Optional a `state` label with values `normal` and `abnormal`.  
 
-Algorithms may or may not require abnormal data to train.
+Algorithms may or may not require abnormal training samples.  When no abnormal training data is provided, often the model will only be able to produce and anomaly score. 
 
 #### Normal Distribution Anomaly Detector (normal-dist-anomaly)
 The Normal Distribution Anomaly Detector is an experimental model that learns a normal distribution for each feature vector element (double value) across a spectrogram.  
