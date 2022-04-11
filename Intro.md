@@ -46,7 +46,7 @@ Classifiers are trained to learn the mapping of featuregrams to label values.  O
 Classifiers can be categorized as either shallow or deep.  Shallow models are generally fast to train (less then 1% of the total training data length for 44 khz sample rate)
 and do not build deep understand/relationships of the features.  Deep models generally take anywhere from 25% to 200% of the training data length to train and use much more 
 feature analysis.  These are generally neural network based models which can benefit from GPU acceleration.  Implementations are discussed in the following sections and 
-details of the default configurations can be seen with the `ls-models` CLI (e.g. `ls-models gmm`).  Note that some classifiers (non-anomaly detectors) will produce
+details of the default configurations can be seen with the `ls-models` [CLI](Command-Line-Tools) (e.g. `ls-models gmm`).  Note that some classifiers (non-anomaly detectors) will produce
 the empty string ("") as the classification value if the model identifies the sample as out-of-distribution relative to the training data.  The KNN models support this.
 
 #### Shallow Models
