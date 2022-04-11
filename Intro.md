@@ -2,7 +2,7 @@
 
 The goal of the framework is to provide easy access to and use of something called a classifier and the ecosystem of artifacts that surround it. 
 A classifier can be thought of as a black box that can analyze a piece of data and identify or assign one or more classes (i.e. categories, labels, types, etc) to it. 
-This is useful in many domains including security, healthcare, finance, agriculture and retail to name just a few. 
+This is useful in many domains including manufacturing, security, healthcare, finance, agriculture and retail to name just a few. 
 Classifiers may be implemented by using a set of fixed, user-defined rules that define what category a piece of data would be assigned. 
 For example, if an image has a high amount of red pixels, this might represent a fire situation. Other classifiers, and the ones we are more focused on in this library, 
 automatically learn the set of rules from a set of exemplar (i.e. training) data. 
