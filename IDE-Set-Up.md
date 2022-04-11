@@ -2,11 +2,16 @@
 
 1. Install the (latest) J2EE version of Eclipse 
     * https://www.eclipse.org/downloads/packages/
-1. Import the cloned repo into Eclipse
+1. Open the Git Repositories view. Its also useful to open the Git Staging view.
+1. Import the cloned repo into Eclipse by selecting the 3 dot menu-> Add a repository, then select the ai-signalprocessing repo.
+    * Alternatively, you can copy the SSH repo link and select Paste Respository Path or  URL, instead.
 1. Import projects from the repo.
-1. Apply maven user setings Preferences->Maven->User Settings and set Global Settings to eng-aisp/aisp-core/aisp-core-main/maven_settings.xml
+    * In the Get Repositories view, right click the new repo and select Import
+    * Search for nested projects.
+    * Add at least the aisp-core-main project.
+1. Apply maven user setings Preferences->Maven->User Settings and set Global Settings to aisp-core/aisp-core-main/maven_settings.xml
 1. If using Eclipse on Windows, you **must** configure Eclipse and git for Unix-style newlines.  No need to perform the Window Credentials piece if using ssh keys.
-    * See https://github.ibm.com/DevOpsResearch/lab-git-magic-made-simple/wiki/BestPractices
+
 1. If using ssh keys on github, you need to tell Eclipse where your private key is.  In eclipse, use Windows->Preferences->General->Network->SSH to set the location. See [this](https://help.github.com/articles/adding-a-new-ssh-key-to-your-github-account/) if you need help setting up ssh keys.
 1.  When you first checkout these projects, you may get errors on the projects inside Eclipse.  This can usually be fixed by right clicking on the project and selecting WebContent->Validate.
 1. Finally if you're new to Git and Eclipse, these videos might be useful
