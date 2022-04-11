@@ -5,7 +5,7 @@
     * [Fixable Classifier for the Edge](#fixableclassifier)
 * [Exporting Features](#exportingfeatures)
 * [The Java Object Model](#objectmodel)
-* [Java doc](http://yktgsa.ibm.com/home/d/a/dawood/pub/iot-sound/javadoc/)
+* [Java doc](https://enterprise-neurosystem.github.io/ai-signal-processing/)
 
 ***
 
