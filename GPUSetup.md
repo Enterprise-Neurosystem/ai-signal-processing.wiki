@@ -12,9 +12,10 @@ This has created aisp-core/aisp-core-main/target/aisp-core-main-0.0.1-SNAPSHOT-c
 #### Install the CLI tools
 
 * `cd SOMEDIR`
-* `unzip aisp-core-main-0.0.1-SNAPSHOT.zip`
+* `unzip aisp-core-main-0.0.1-SNAPSHOT-cuda10.2.zip`
 * `export AISP_HOME=$SOMEDIR/caa`
 * `export PATH=$AISP_HOME/bin:$PATH`
+* sudo setup-aisp -gpu
 
 #### Install Cuda10.2 and Cudnn (Linux)
 
