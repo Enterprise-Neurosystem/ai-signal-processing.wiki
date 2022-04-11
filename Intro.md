@@ -1,4 +1,4 @@
-## Introduction
+# Introduction
 
 The goal of the framework is to provide easy access to and use of something called a classifier and the ecosystem of artifacts that surround it. 
 A classifier can be thought of as a black box that can analyze a piece of data and identify or assign one or more classes (i.e. categories, labels, types, etc) to it. 
