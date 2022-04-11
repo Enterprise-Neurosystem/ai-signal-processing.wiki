@@ -39,6 +39,7 @@ Each feature typically produces a vector of values.
 (see reference 1 below).
 1. The final feature gram(s) is/are passed to the algorithm for either training or inferencing, depending on the operation.  In the case of training, the featuregrames include the original
 labels attached to the signal segment.  In the case of inferencing/classify, the label(s) are produced by the trained model for the unlabeled segment.  
+
 The framework currently includes both shallow (KNN and GMM) and deep (CNN, DCASE, MVI) classifiers.  An anomaly detection framework is also available.
 
 ### Classifiers
@@ -53,7 +54,7 @@ the empty string ("") as the classification value if the model identifies the sa
 Shallow models are quick to train and can provide acceptable accuracy.
 
 ##### Nearest Neighbor (*knn)
-The KNN accumulated feature grams and at inference/classification time finds the training feature gram that is closest to the sample featuregram and applies the associated label.
+The KNN accumulated training featuregrams and at inference/classification time finds the training feature gram that is closest to the sample featuregram and applies the associated label.
 Various distance metrics (Lp, L1 and Euclidian) are available.  The `lpknn` averages featuregrams through time so that a distances are computed between features.
 This avoids issues with time shifting.  The KNN implementations also have the ability to declare outliers using the empty string ("") classification value.
 
