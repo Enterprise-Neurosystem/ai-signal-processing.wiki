@@ -2,8 +2,8 @@
 
 ### Build the GPU-enabled CLI tools.
 
-1. cd aisp-core 
-1. mvn -DskipTests=true -P cuda10.2 clean install
+1. `cd aisp-core`
+1. `mvn -DskipTests=true -P cuda10.2 clean install`
 
 This has created aisp-core/aisp-core-main/target/aisp-core-main-0.0.1-SNAPSHOT-cuda10.2.zip 
 
