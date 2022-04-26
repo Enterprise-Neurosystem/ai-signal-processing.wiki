@@ -25,9 +25,9 @@ Instead of using the `setup-aisp` tool, you can manually install the GPU support
 
 #### Running the CLI
 
-Before running the CLI tools tell Java where the Cuda and Cudnn libraries and set memory options for the JVM, and ND4J/DL4J  with, something like the following
+Before running the CLI tools you may want to set the memory options for DL4J.  Something like the following
 
-* `export JAVA_OPTIONS="-Djava.library.path=/usr/local/cuda-10.2/lib64-Xmx32g -Dorg.bytedeco.javacpp.maxbytes=16g -Dorg.bytedeco.javacpp.maxphysicalbytes=48g"`
+* `export JAVA_OPTIONS="-Xmx32g -Dorg.bytedeco.javacpp.maxbytes=16g -Dorg.bytedeco.javacpp.maxphysicalbytes=48g"`
 
 DL4J has a [page on memory](https://deeplearning4j.konduit.ai/config/config-memory) if you have problems (in general `maxphysicalbytes= maxbytes +  java heap`)
 
