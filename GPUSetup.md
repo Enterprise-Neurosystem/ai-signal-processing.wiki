@@ -13,7 +13,7 @@ This has created aisp-core/aisp-core-main/target/aisp-core-main-0.0.1-SNAPSHOT-c
 
 * `cd SOMEDIR`
 * `unzip aisp-core-main-0.0.1-SNAPSHOT-cuda10.2.zip`
-* `export AISP_HOME=$SOMEDIR/caa`
+* `export AISP_HOME=$SOMEDIR/aisp`
 * `export PATH=$AISP_HOME/bin:$PATH`
 * sudo setup-aisp -gpu
 
