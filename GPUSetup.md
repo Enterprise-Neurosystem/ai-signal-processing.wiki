@@ -15,7 +15,7 @@ This has created aisp-core/aisp-core-main/target/aisp-core-main-0.0.1-SNAPSHOT-c
 * `unzip aisp-core-main-0.0.1-SNAPSHOT-cuda10.2.zip`
 * `export AISP_HOME=$SOMEDIR/aisp`
 * `export PATH=$AISP_HOME/bin:$PATH`
-* sudo setup-aisp -gpu
+* `sudo setup-aisp -gpu`
 
 #### Manually install Cuda10.2 and Cudnn (Linux)
 Instead of using the `setup-aisp` tool, you can manually install the GPU support.
