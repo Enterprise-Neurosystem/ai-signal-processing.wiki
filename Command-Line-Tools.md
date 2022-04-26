@@ -33,7 +33,7 @@ Acquire the aisp-core-main-0.0.1-SNAPSHOT.zip.   This can be found in the aisp-c
         1. export AISP_HOME=$SOMEDIR/aisp
         1. export PATH=$AISP_HOME/bin:$PATH
 1. Optional steps
-    1. Enable GPUs on linux
+    1. Enable GPUs on linux, if you have a cuda build of the zip file (See [GPU Setup] for details).
         * Run `sudo setup-aisp -gpu` to configure the run-time to have access to the GPU drivers and libraries
         * Note however, that using the GPUs requires 
             * Using the DCASE model from the GPU build of the zip file.
