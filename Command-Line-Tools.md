@@ -1,7 +1,7 @@
 # Table Of Contents
 * [Training Videos](#video)
 * [Installation](#installation)
-* [Labeling Sounds](*labeling)
+* [Labeling Sounds](#labeling)
     * [Labeling Sounds Using metadata.csv](#metadata)
     * [Labeling Sounds Using Audacity](#audacity)
 * [Command Line Tools](#tools)
