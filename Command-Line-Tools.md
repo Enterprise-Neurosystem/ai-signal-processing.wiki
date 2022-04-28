@@ -1,7 +1,9 @@
 # Table Of Contents
 * [Training Videos](#video)
 * [Installation](#installation)
-* [Labeling Sounds Using metadata.csv](#metadata)
+* [Labeling Sounds](*labeling)
+    * [Labeling Sounds Using metadata.csv](#metadata)
+    * [Labeling Sounds Using Audacity](#audacity)
 * [Command Line Tools](#tools)
     * [Train Classify Example](#TrainClassifyExample)
     * [Model Evaluation Example](#ModelEvalExample)
@@ -39,6 +41,10 @@ Acquire the aisp-core-main-0.0.1-SNAPSHOT.zip.   This can be found in the aisp-c
             * Using the DCASE model from the GPU build of the zip file.
 
 Now you should have access to the command line tools.  Try executing `train -help` and verify that you get the help text.
+
+
+<a name="labeling"></a>
+Training a model requires assigning label=value pairs to a sound clip or segments of a sound clip.  We use a [CSV format](#metadata) to do this.  For labeling sub-gsegments within a clip, the use of [Audacity](#audacity) is recommended from which you can then create a CSV file expected by the CLI tools.
 
 <a name="metadata"></a>
 # Labeling Sounds Using metadata.csv
