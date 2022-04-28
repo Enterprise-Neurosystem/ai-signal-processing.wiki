@@ -14,6 +14,6 @@ In short:
 1. Then use the Edit->Label->Add option or it short-cut to create and label the selected segment. 
 1. Use the Export->Labels option to save the labels as a text file to disk (e.g. labels.txt).
 1. Use the audacity2metadata CLI to convert the Audacity labels file to a metadata.csv file:
-    * `audacity2metadata --label state --wav myaudio.wav > metadata.csv`
+    * `audacity2metadata -label state -wav myaudio.wav -audacity myaudio.txt > metadata.csv`
 1. Use the sound-info CLI to test the metadata file:
     * `sound-info -sounds metadata.csv`
