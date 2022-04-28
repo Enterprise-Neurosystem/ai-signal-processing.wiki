@@ -12,7 +12,7 @@ In short:
 1. Open audacity on a selected wav file (myaudio.wav).
 1. Click in the spectrogram and drag to select/identify a segment of the sound.  
 1. Then use the Edit->Label->Add option or it short-cut to create and label the selected segment. 
-1. Use the Export->Labels option to save the labels as a text file to disk (e.g. labels.txt).
+1. Use the Export->Labels option to save the labels as a text file to disk (e.g. myaudio.txt).
 1. Use the audacity2metadata CLI to convert the Audacity labels file to a metadata.csv file:
     * `audacity2metadata -label state -wav myaudio.wav -audacity myaudio.txt > metadata.csv`
 1. Use the sound-info CLI to test the metadata file:
