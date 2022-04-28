@@ -44,10 +44,11 @@ Now you should have access to the command line tools.  Try executing `train -hel
 
 
 <a name="labeling"></a>
+# Labeling Sounds
 Training a model requires assigning label=value pairs to a sound clip or segments of a sound clip.  We use a [CSV format](#metadata) to do this.  For labeling sub-gsegments within a clip, the use of [Audacity](#audacity) is recommended from which you can then create a CSV file expected by the CLI tools.
 
 <a name="metadata"></a>
-# Labeling Sounds Using metadata.csv
+## Labeling Sounds Using metadata.csv
 The toolkit uses a simple comma-separated value (CSV) file to assign labels, and optionally other metadata using tags, to .wav files found in the file system.  The file is typically named metadata.csv and is usually in the same directory as the sounds, although this is not a requirement.  For example,
 
 <img src="images/MetadataDir.JPG">
@@ -67,6 +68,10 @@ Formally, the format is as follows:
 * Column 3 - a semi-colon (;) separate list of tag=value pairs specifying the name of the __tag__ and its value.  Tags are sometimes used by client applications to hold application data such as device source, start time, etc.
 
 Any of the command line tools that read labeled sounds from the file system, generally require a metadata.csv file to provide the labels.
+
+<a name="audacity"></a>
+## Labeling with Audacity
+See [Audacity](audacity).
 
 <a name="tools"></a>
 # Core Sound Command Line Tools
