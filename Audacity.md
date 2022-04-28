@@ -15,5 +15,6 @@ In short:
 1. Use the Export->Labels option to save the labels as a text file to disk (e.g. myaudio.txt).
 1. Use the audacity2metadata CLI to convert the Audacity labels file to a metadata.csv file:
     * `audacity2metadata -label state -wav myaudio.wav -audacity myaudio.txt > metadata.csv`
+    * Note: this requires python 3.  If you're default python command is not python 3, set the PYTHON env var to be the name of your python 3 executable (e.g. export PYTHON=python3.8).
 1. Use the sound-info CLI to test the metadata file:
     * `sound-info -sounds metadata.csv`
