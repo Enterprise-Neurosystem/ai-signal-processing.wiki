@@ -12,6 +12,7 @@
 # Training Videos
 <a name="video"></a>
 The following _videos_ are available.
+1. [Installation](video/AISP-Install.mp4)
 1. <a href="video/AISP-Install.mp4">Installation</a>
 1. <a href="video/AISP-Audacity.mp4">Using Audacity to label sounds</a>
 1. <a href="video/AISP-Evaluate.mp4">Model evaluation</a>
