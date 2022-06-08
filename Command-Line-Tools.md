@@ -19,6 +19,9 @@ The following _videos_ are available.
 1. <a href="video/AISP-Classify.mp4">Classifying sounds</a>
 1. <a href="video/AISP-Classify-Server.mp4">Classify server</a>
 
+If you you would like to follow along in these videos with the same sounds, you will first need to build and setup the CLI runtime (see below) and download
+the [zip file](video/viedo-tutorial.zip) of sounds that are used in the videos.
+
 <a name="installation"></a>
 # Installation
 Acquire the aisp-core-main-0.0.1-SNAPSHOT.zip.   This can be found in the aisp-core/aisp-core-main/target directory after building with maven.
