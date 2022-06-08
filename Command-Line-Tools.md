@@ -21,7 +21,7 @@ The following _videos_ are available.
 
 <a name="installation"></a>
 # Installation
-Acquire the aisp-core-main-0.0.1-SNAPSHOT.zip.   This can be found in the aisp-core/aisp-core-main/target directory.
+Acquire the aisp-core-main-0.0.1-SNAPSHOT.zip.   This can be found in the aisp-core/aisp-core-main/target directory after building with maven.
 
 1. Install one of Java 8 through 14 (15 does not include Nashorn, which we require) JDK including javadoc.
    * Setting JAVA_HOME and/or adding java to your path is required.
