@@ -52,7 +52,8 @@ The following tools, in rough order of usage, are available from the aisp-core p
 * [evaluate](evaluate) - get the accuracy for a model including confusion matrix.
 * [train](train) - trains a model local or remotely on local sounds or those stored in a server.
 * [classify](classify) - enables classification of a sound against a trained model. Can be run as a server or continuous  sound monitor.
-* [audacity2metadata](audacity2metadata) - converts Audacity label files to metadata format used by the tool.s 
+* [audacity2metadata](audacity2metadata) - converts Audacity label files to metadata format used by the tool.
+* [metadata2audacity](metadata2audacity) - converts a metadata-formatted label file to 1 or more Audacity label files (1 per sound file).
 * [label](label) - label sound files using a pre-trained model. 
 * [ls-models](ls-models) - list the model identifiers recognized by the other command line tools.
 * [capture](capture) - records sounds from the environment and stores them locally or in a server.
