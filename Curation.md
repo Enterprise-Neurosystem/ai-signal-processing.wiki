@@ -82,31 +82,35 @@ the same clip length as was used to train the model:
 label -file mymodel.cfr -clipLen 1000 mynewsound1.wav mynewsound2.wav
 ```
 might produce the following:
-`
+
+```
 mynewsound1.wav[0-1000],source=engine,
 mynewsound1.wav[1000-4000],source=compressor,
 mynewsound1.wav[4000-5000],source=machine,
-mynewsound2.wav[0-4000],source=compressor,
-mynewsound2.wav[4000-5000],source=machine,
-`
+mynewsound2.wav[0-4000],source=compressor, 
+mynewsound2.wav[4000-5000],source=machine, 
+```
+
 Note that all segments are integer multiples of the clip length used. However, at this point one really needs to review the model-applied labeling
 to atest to the correctness.
 Simple mis-labelings can occur but also segment boundaries may need to be adjust to more accurately match correct labels.
 To review these labels in Audacity, they must be converted to Audacity-formatted label files - one for each sound file.
 The [metadata2audacity](metadata2audacity) CLI tool is used to make this conversion.  For example, assuming the above output of `label` was saved
 into the file `mynewsounds.csv`,
-`
-metadata2audacity newlabels.csv
+
+```
+metadata2audacity mynewsounds.csv
 Created mynewsound1.txt
 Created mynewsound2.txt
-`
+```
+
 Then for each sound, open it in Audacity and import and review the associated labels file (e.g., mynewsound1.txt).  If any changes are made
-to the Audacity label files, then use the `audacity2metadata` tool to regenerate a new and improved csv label file (e.g. mynewsounds-correct.csv).
+to the Audacity label files, then use the `audacity2metadata` tool to regenerate a new and improved csv label file (e.g. mynewsounds-reviewed.csv).
 For example,
 ```bash
 for i in mynewsound*.txt; do
    wav=$(echo $i | sed -e 's/txt/wav/')
-   audacity2metadata -wav $wav -audacity $i -label source >> mynewsounds-correct.csv
+   audacity2metadata -wav $wav -audacity $i -label source >> mynewsounds-reviewed.csv
 done
 ```
 
