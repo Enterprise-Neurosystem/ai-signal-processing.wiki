@@ -60,7 +60,8 @@ When this is not available, balancing of the data can be done for both evaluatio
 For evaluation, the -kfoldBalance option is used (see -balance-with option for the train tool).  
 So to evaluate our model,
 ```bash
-evaluate -model lpknn -sounds metadata.csv -clipLen 250 -pad duplicate -label class -cm -folds 3 -kfoldBalance max
+% evaluate -model lpknn -sounds metadata.csv -clipLen 250 -pad duplicate -label class -cm \
+         -folds 3 -kfoldBalance max
 Loading aisp properties from file:/c:/dev/aisp/aisp.properties
 
 
