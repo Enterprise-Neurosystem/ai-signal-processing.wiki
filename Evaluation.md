@@ -28,10 +28,6 @@ The length of this clip generally depends on the target sounds.  A general rule 
 1 second.  The sounds contain a very short event, click, which requires a short clip length of 250 msec. 
 Using such a clip length, we can now see the inventory of sounds.
 ```bash
-sound-info 
-
-To evaluate the default lpknn model,
-```bash
 % sound-info -sounds metadata.csv -clipLen 250 
 Loading aisp properties from file:/c:/dev/aisp/aisp.properties
 
