@@ -41,7 +41,7 @@ In short:
     * `sound-info -sounds metadata.csv`
     
 ## Taking Inventory
-With a metadata-formatted csv file in hand, you can now list the contents of your data set using the (sound-info)[sound-info] tool as follows:
+With a metadata-formatted csv file in hand, you can now list the contents of your data set using the [sound-info](sound-info) tool as follows:
 ```bash
 # sound-info -sounds metadata.csv
 Loading sounds from [metadata.csv]
