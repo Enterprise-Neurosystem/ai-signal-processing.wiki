@@ -99,7 +99,7 @@ The [metadata2audacity](metadata2audacity) CLI tool is used to make this convers
 into the file `mynewsounds.csv`,
 
 ```
-metadata2audacity newlabels.csv
+metadata2audacity mynewsounds.csv
 Created mynewsound1.txt
 Created mynewsound2.txt
 ```
