@@ -3,11 +3,12 @@ Welcome to the acoustic-analyzer wiki! Information is organized as follows:
 * [Command Line Tools Installation and Overview](Command-Line-Tools)
 * Model Building and Use
 	* [Labeling](Labeling)
+              * [Advance Labeling Techniques](Curation)
 	* [Models](Models)
 	* [Evaluation](Evaluation)
 	* [Training](Training)
 	* [Model Use and Deployment]
-	* [Data Curation/Labeling](Curation)
+
 * Additional Run-time Configuration
     * [AISP Configuration Properties](AISPProperties)
     * [Memory Considerations](MemoryConsiderations)
