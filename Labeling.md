@@ -43,7 +43,7 @@ In short:
 ## Taking Inventory
 With a metadata-formatted csv file in hand, you can now list the contents of your data set using the [sound-info](sound-info) tool as follows:
 ```bash
-# sound-info -sounds metadata.csv
+% sound-info -sounds metadata.csv
 Loading sounds from [metadata.csv]
 Total: 103 samples, 1 label(s), 00:01:38.188 hr:min:sec
 Label: class, 103 samples, 3 value(s), 00:01:38.188 hr:min:sec
@@ -54,7 +54,7 @@ Label: class, 103 samples, 3 value(s), 00:01:38.188 hr:min:sec
 The above listes the raw wav file and segments without any clipping, which might be used while evaluating or training model.
 To see the effects of clipping and balancing, for example:
 ```bash
-# sound-info -sounds metadata.csv -clipLen 1000
+% sound-info -sounds metadata.csv -clipLen 1000
 Loading sounds from [metadata.csv]
 Sounds will be clipped every 1000 msec into 1000 msec clips (padding=NoPad)
 Total: 56 samples, 1 label(s), 00:00:56.000 hr:min:sec
@@ -65,7 +65,7 @@ Label: class, 56 samples, 2 value(s), 00:00:56.000 hr:min:sec
 Finally, you may also be balancing your data during training.  To see its effect, you can use the following (the -label
 option is required when balancing data):
 ```bash
-# sound-info -sounds metadata.csv -clipLen 1000 -balance-with up -label class
+% sound-info -sounds metadata.csv -clipLen 1000 -balance-with up -label class
 Loading sounds from [metadata.csv]
 Sounds will be clipped every 1000 msec into 1000 msec clips (padding=NoPad)
 Total: 84 samples, 1 label(s), 00:01:24.000 hr:min:sec
