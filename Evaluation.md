@@ -55,50 +55,67 @@ Label: class, 395 samples, 3 value(s), 00:01:38.750 hr:min:sec
   Value: voice, 83 samples, 00:00:20.750 hr:min:sec
 ```
 Padding is not done when the remaindered clip is less than half the requested length.
+Yet another technique to increase the number of samples is to use sliding instead of rolling
+windows when clipping the sounds.  We can enable this with the -clipShift option.  Any shift
+length can be used but a good starting point may be half the clip length. So, using this
+option we see the following:
+```bash
+sound-info -sounds . -clipLen 250 -pad duplicate -clipShift 125
+Loading aisp properties from file:/c:/dev/aisp/aisp.properties
+
+Loading sounds from [.]
+Sounds will be clipped every 125 msec into 250 msec clips (padding=DuplicatePad)
+Total: 736 samples, 1 label(s), 00:03:4.000 hr:min:sec
+Label: class, 736 samples, 3 value(s), 00:03:4.000 hr:min:sec
+  Value: ambient, 549 samples, 00:02:17.250 hr:min:sec
+  Value: click, 28 samples, 00:00:7.000 hr:min:sec
+  Value: voice, 159 samples, 00:00:39.750 hr:min:sec
+```
 This has improved the numbers, but ideally, there would be an even number of samples across each label value.
 When this is not available, balancing of the data can be done for both evaluation and training.
 For evaluation, the -kfoldBalance option is used (see -balance-with option for the train tool).
 So to evaluate our model,
 ```bash
-% evaluate -model lpknn -sounds metadata.csv -clipLen 250 -pad duplicate -label class -cm \
-         -folds 3 -kfoldBalance max
+% evaluate -model lpknn -sounds metadata.csv -clipLen 250 -pad duplicate -clipShift 125 \
+          -label class -cm -folds 3 -kfoldBalance max
 Loading aisp properties from file:/c:/dev/aisp/aisp.properties
 
 
 Loading sounds from [metadata.csv]
-Sounds will be clipped every 250 msec into 250 msec clips (padding=DuplicatePad)
+Sounds will be clipped every 125 msec into 250 msec clips (padding=DuplicatePad)
 Warning: Nashorn engine is planned to be removed from a future JDK release
 Training and evaluating classifier (LpDistanceMergeKNNClassifier)
-Sounds : Total: 395 samples, 1 label(s), 00:01:38.750 hr:min:sec
-Label: class, 395 samples, 3 value(s), 00:01:38.750 hr:min:sec
-  Value: ambient, 288 samples, 00:01:12.000 hr:min:sec
-  Value: click, 24 samples, 00:00:6.000 hr:min:sec
-  Value: voice, 83 samples, 00:00:20.750 hr:min:sec
-Evaluating 3 of 3 folds  with balanced training data at 288 samples per label value.
-Evaluation completed in 2436 msec. 812 msec/fold (computed in parallel)
+Sounds : Total: 736 samples, 1 label(s), 00:03:4.000 hr:min:sec
+Label: class, 736 samples, 3 value(s), 00:03:4.000 hr:min:sec
+  Value: ambient, 549 samples, 00:02:17.250 hr:min:sec
+  Value: click, 28 samples, 00:00:7.000 hr:min:sec
+  Value: voice, 159 samples, 00:00:39.750 hr:min:sec
+Evaluating 3 of 3 folds  with balanced training data at 549 samples per label value.
+Evaluation completed in 3198 msec. 1066 msec/fold (computed in parallel)
 Evaluated label name: class
 COUNT MATRIX:
 Predicted  ->[   ambient   ][    click    ][    voice    ]
-ambient    ->[ *    285 *  ][        2    ][        1    ]
-click      ->[        8    ][ *     16 *  ][        0    ]
-voice      ->[       10    ][        3    ][ *     70 *  ]
+ambient    ->[ *    547 *  ][        0    ][        2    ]
+click      ->[        6    ][ *     22 *  ][        0    ]
+voice      ->[        9    ][        1    ][ *    149 *  ]
 
 PERCENT MATRIX:
 Predicted  ->[   ambient   ][    click    ][    voice    ]
-ambient    ->[  * 72.15 *  ][     0.51    ][     0.25    ]
-click      ->[     2.03    ][  *  4.05 *  ][     0.00    ]
-voice      ->[     2.53    ][     0.76    ][  * 17.72 *  ]
+ambient    ->[  * 74.32 *  ][     0.00    ][     0.27    ]
+click      ->[     0.82    ][  *  2.99 *  ][     0.00    ]
+voice      ->[     1.22    ][     0.14    ][  * 20.24 *  ]
 
 Label           |  Count |        F1 | Precision |    Recall
-ambient         |    288 |    96.447 |    94.059 |    98.958
-click           |     24 |    71.111 |    76.190 |    66.667
-voice           |     83 |    90.909 |    98.592 |    84.337
-Micro-averaged  |    395 |    93.922 |    93.922 |    93.922
-Macro-averaged  |    395 |    85.432 |    88.684 |    83.324
+ambient         |    549 |    98.470 |    97.331 |    99.636
+click           |     28 |    86.275 |    95.652 |    78.571
+voice           |    159 |    96.129 |    98.675 |    93.711
+Micro-averaged  |    736 |    97.554 |    97.554 |    97.554
+Macro-averaged  |    736 |    93.532 |    97.088 |    90.622
 
-Precision:  93.922 +/- 0.6399% (micro),  88.684 +/- 3.4790% (macro)
-Recall   :  93.922 +/- 0.6399% (micro),  83.324 +/- 6.9818% (macro)
-F1       :  93.922 +/- 0.6399% (micro),  85.432 +/- 5.4500% (macro)
+Precision:  97.554 +/- 0.5792% (micro),  97.088 +/- 2.5388% (macro)
+Recall   :  97.554 +/- 0.5792% (micro),  90.622 +/- 3.2263% (macro)
+F1       :  97.554 +/- 0.5792% (micro),  93.532 +/- 2.9625% (macro)
+ 
 ```
 The above shows both the confusion matrices and the various precision, recall and F1 metrics.
 Note that the confusion matrix does NOT show balanced data as only the K-1 training folds are
