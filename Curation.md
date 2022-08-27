@@ -75,8 +75,9 @@ imported, have edits to the labels applied, and then re-saved.  If any modificat
 will need to be rerun (see above) to regenerate the metadata.csv file.
 
 ## Automatically Labeling New Unlabeled Data
-The [label](label) CLI tool can be help label new unlabeled data.  It uses an trained model to first label segments of a sound and then groups adjacent segments
-having the same labels.  It produces output in metadata.csv style format.  For example, to label a new sound,
+The [label](label) CLI tool can label new unlabeled data.  It uses an trained model to first label segments of a sound and then groups adjacent segments
+having the same labels.  It produces output in metadata.csv style format.  For example, to label a new sound using the model trained above using
+the same clip length as was used to train the model:
 ```bash
 label -file mymodel.cfr -clipLen 1000 mynewsound.wav
 ```
@@ -86,6 +87,7 @@ mynewsounds.wav[0-1000],source=engine,
 mynewsounds.wav[1000-4000],source=compressor,
 mynewsounds.wav[4000-5000,source=machine,
 `
+Note that all segments are integer multiples of the clip length used.
 
 
 
