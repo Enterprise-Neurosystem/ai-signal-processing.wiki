@@ -60,7 +60,7 @@ When this is not available, balancing of the data can be done for both evaluatio
 For evaluation, the -kfoldBalance option is used (see -balance-with option for the train tool).  
 So to evaluate our model,
 ```bash
-% evaluate -model lpknn -sounds metadata.csv -clipLen 250 -pad duplicate -label class -cm -folds 3
+evaluate -model lpknn -sounds metadata.csv -clipLen 250 -pad duplicate -label class -cm -folds 3 -kfoldBalance max
 Loading aisp properties from file:/c:/dev/aisp/aisp.properties
 
 
@@ -73,8 +73,8 @@ Label: class, 395 samples, 3 value(s), 00:01:38.750 hr:min:sec
   Value: ambient, 288 samples, 00:01:12.000 hr:min:sec
   Value: click, 24 samples, 00:00:6.000 hr:min:sec
   Value: voice, 83 samples, 00:00:20.750 hr:min:sec
-Evaluating 3 of 3 folds .
-Evaluation completed in 1091 msec. 363 msec/fold (computed in parallel)
+Evaluating 3 of 3 folds  with balanced training data at 288 samples per label value.
+Evaluation completed in 2436 msec. 812 msec/fold (computed in parallel)
 Evaluated label name: class
 COUNT MATRIX:
 Predicted  ->[   ambient   ][    click    ][    voice    ]
