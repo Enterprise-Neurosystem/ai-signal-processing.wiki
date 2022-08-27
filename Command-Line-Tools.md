@@ -1,10 +1,6 @@
-# Table Of Contents
-* [Installation](#installation)
-* [Command Line Tools](#tools)
+## Command Line Tools Installation and Overview
 
-
-<a name="installation"></a>
-# Installation
+### Installation
 Acquire the aisp-core-main-0.0.1-SNAPSHOT.zip.   This can be found in the aisp-core/aisp-core-main/target directory after building with maven.
 
 1. Install one of Java 8 through 14 (15 does not include Nashorn, which we require) JDK including javadoc.
@@ -27,8 +23,7 @@ Acquire the aisp-core-main-0.0.1-SNAPSHOT.zip.   This can be found in the aisp-c
 Now you should have access to the command line tools.  Try executing `train -help` and verify that you get the help text.
 
 
-<a name="tools"></a>
-# Core Sound Command Line Tools
+### Core Sound Command Line Tools
 
 The following tools, in rough order of usage, are available from the aisp-core project:
 
@@ -43,89 +38,6 @@ The following tools, in rough order of usage, are available from the aisp-core p
 * [capture](capture) - records sounds from the environment and stores them locally or in a server.
 * cut-sounds - extracts fixed size segments from 1 or more sound files.
 * model-info - loads a model from disk and displays its contents.
-
-<a name="TrainClassifyExample"></a>
-### Train/Classify Example
-Here we show how to create a classifier/model using local sounds and then use it to classify a sound.  The first shows how to do this by storing the trained model in the local file system.
-<pre>
-train -model gmm -label status -output sample-model.cfr -sounds ai-signal-processing/aisp-core/aisp-core-samples/sample-sounds/chiller 
-classify -file sample-model.cfr ai-signal-processing/aisp-core/aisp-core-samples/sample-sounds/chiller/chiller-1.wav 
-</pre>
-Next, we run the classify tool as a server and use curl to make a request for classification
-<pre>
-classify -file sample-model.cfr -server > my.log 2>&1 &
-curl --data-binary "@ai-signal-processing/aisp-core/aisp-core-samples/sample-sounds/chiller/chiller-1.wav" \
-    -H "Content-Type: audio/wav" http://localhost/classifyWAV
-{"status":{"labelName":"status","labelValue":"normal","confidence":1.0,\
-    "rankedValues":[{"labelValue":"normal","confidence":1.0},{"labelValue":"noisy","confidence":2.2854295769327834E-22}]}}
-</pre>
-Next, we run the classify tool as a continuous monitor
-<pre>
-classify -file sample-model.cfr -monitor -sensor-name dcasesensor -iotp-properties iotp.properties > my.log 2>&1  &
-</pre>
-and the local iotp.properties files might contain the following:
-> <br>Organization-ID=jr9abcj
-> <br>API-Key=a-jr9k9o-wgyf12380adsf823
-> <br>Authentication-Token=3;adfgNPi+6L91Y980a3$2
-
-Here we show how to capture, train and classify all locally.
-<pre>
-# Start normal motor and capture 20 5 second sound clips in the local file system.
-capture -label status=normal -sound-dir ./sounds -n 20
-# Start abnormal motor and capture 20 clips again
-capture -label status=abnormal -sound-dir ./sounds -n 20
-# Train the model on the 40 sounds and their status label values
-train -label status -sound-dir ./sounds -output motor.cfr
-# Start monitoring the environment and send events to iotp
-classify -monitor -file motor.cfr -sensor-name rpi2 -iotp-properties iotp.props -user some.user -pwd passw0rd
-</pre>
-
-Finally, we show how to pause and restart the classify tool when in monitoring mode using the commander tool
-<pre>
-# Pause the classifying monitor
-commander -iotp-properties iotp.props -sensor-name rpi2 -user some.user -pwd passw0rd -command pause
-# Start the classifying monitor
-commander -iotp-properties iotp.props -sensor-name rpi2 -user some.user -pwd passw0rd -command unpause
-</pre>
-
-<a name="ModelEvalExample"></a>
-### Model Evaluation Example
-Let assume you have a directory of 5 folds in directories fold1-fold5. There are no metadata.csv files
-defining the labels, but the files are named with a prefix that defines the label value.  For example,
-
-`bad_bearing_01.wav`
-
-We first need to create the metadata.csv files.  We use a Linux bash script as follows:
-
-<pre>
-#!/bin/bash
-for fold in fold1 fold2 fold3 fold4 fold5; do
-    (cd $fold; names2metadata *.wav > metadata.csv)
-done
-</pre>
-
-This uses the name2metadata bash script tool (this only works on Linux for now) to generate the metadata.csv files
-in each of the fold directories.
-
-We can now train a model as follows using 4 of the 5 folds
-
-`train -label source -model lpnn  -output lpnn.cfr -sounds fold1,fold2,fold3,fold4`
-
-The -sounds option that takes a comma-separated list of metadata.csv and/or directories containing a metdata.csv. 
-Note that on Windows, the -sounds argument needs to be surrounded by double-quotes when contains commas.
-
-Then to evaluate that model using the held out fold (cm causes the confusion matrix to be displayed)
-
-`evaluate -file lpnn.cfr -cm -sounds fold5`
-
-And alternatively, you can have the evaluate tool define its own random folds and then train and evaluate the model
-
-`evaluate -train -model lpnn -sounds fold1,fold2,fold3,fold4,fold5 -cm -folds 4`
-
-
-
-
-
 
 
 
