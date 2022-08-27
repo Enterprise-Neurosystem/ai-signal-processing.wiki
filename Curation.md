@@ -83,13 +83,13 @@ label -file mymodel.cfr -clipLen 1000 mynewsound1.wav mynewsound2.wav
 ```
 might produce the following:
 
-`
+```
 mynewsound1.wav[0-1000],source=engine,
 mynewsound1.wav[1000-4000],source=compressor,
 mynewsound1.wav[4000-5000],source=machine,
-mynewsound2.wav[0-4000],source=compressor,
-mynewsound2.wav[4000-5000],source=machine,
-`
+mynewsound2.wav[0-4000],source=compressor, 
+mynewsound2.wav[4000-5000],source=machine, 
+```
 
 Note that all segments are integer multiples of the clip length used. However, at this point one really needs to review the model-applied labeling
 to atest to the correctness.
@@ -98,11 +98,11 @@ To review these labels in Audacity, they must be converted to Audacity-formatted
 The [metadata2audacity](metadata2audacity) CLI tool is used to make this conversion.  For example, assuming the above output of `label` was saved
 into the file `mynewsounds.csv`,
 
-`
+```
 metadata2audacity newlabels.csv
 Created mynewsound1.txt
 Created mynewsound2.txt
-`
+```
 
 Then for each sound, open it in Audacity and import and review the associated labels file (e.g., mynewsound1.txt).  If any changes are made
 to the Audacity label files, then use the `audacity2metadata` tool to regenerate a new and improved csv label file (e.g. mynewsounds-correct.csv).
