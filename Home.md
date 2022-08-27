@@ -1,6 +1,7 @@
 Welcome to the acoustic-analyzer wiki! Information is organized as follows:
 * [Introduction to AI Signal Processing](Intro)
 * [Command Line Tools](Command-Line-Tools)
+    * [Data Curation/Labeling](Curation)
     * [JavaScript Model Definitions](Java-Script-Models)
 * Additional Run-time Configuration
     * [AISP Configuration Properties](AISPProperties)

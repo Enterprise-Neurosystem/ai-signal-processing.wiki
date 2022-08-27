@@ -1,9 +1,6 @@
 # Table Of Contents
 * [Training Videos](#video)
 * [Installation](#installation)
-* [Labeling Sounds](#labeling)
-    * [Labeling Sounds Using metadata.csv](#metadata)
-    * [Labeling Sounds Using Audacity](#audacity)
 * [Command Line Tools](#tools)
     * [Train Classify Example](#TrainClassifyExample)
     * [Model Evaluation Example](#ModelEvalExample)
@@ -11,7 +8,7 @@
 
 # Training Videos
 <a name="video"></a>
-The following _videos_ are available.
+The following _videos_ are available (you may need to download them to view them).
 1. <a href="video/AISP-Install.mp4">Installation</a>
 1. <a href="video/AISP-Audacity.mp4">Using Audacity to label sounds</a>
 1. <a href="video/AISP-Evaluate.mp4">Model evaluation</a>
@@ -46,36 +43,6 @@ Acquire the aisp-core-main-0.0.1-SNAPSHOT.zip.   This can be found in the aisp-c
 Now you should have access to the command line tools.  Try executing `train -help` and verify that you get the help text.
 
 
-<a name="labeling"></a>
-# Labeling Sounds
-Training a model requires assigning label=value pairs to a sound clip or segments of a sound clip.  We use a [CSV format](#metadata) to do this.  For labeling sub-gsegments within a clip, the use of [Audacity](#audacity) is recommended from which you can then create a CSV file expected by the CLI tools.
-
-<a name="metadata"></a>
-## Labeling Sounds Using metadata.csv
-The toolkit uses a simple comma-separated value (CSV) file to assign labels, and optionally other metadata using tags, to .wav files found in the file system.  The file is typically named metadata.csv and is usually in the same directory as the sounds, although this is not a requirement.  For example,
-
-<img src="images/MetadataDir.JPG">
-
-and the contents of the metadata.csv file as follows:
-
-```
-CarEngine.wav,source=engine;status=normal,
-Compressor.wav,source=compressor;status=normal,
-Machine.wav,source=machine;status=normal,
-OneCylinderEngine.wav[100-1000],source=engine;status=abnormal,
-```
-Formally, the format is as follows:
-* There is no header (although earlier versions used one).
-* Column 1 - contains the name of the wav file.  If relative, then the file is located relative to the location of the metadata.csv file.  Optionally, a segment of the referenced file may be specified using start and end millisecond offsets into the wav file, as shown above,  using the `[start-end]` notation.
-* Column 2- a semi-colon (;) separate list of label=value pairs specifying the name of the __label__ and its value.
-* Column 3 - a semi-colon (;) separate list of tag=value pairs specifying the name of the __tag__ and its value.  Tags are sometimes used by client applications to hold application data such as device source, start time, etc.
-
-Any of the command line tools that read labeled sounds from the file system, generally require a metadata.csv file to provide the labels.
-
-<a name="audacity"></a>
-## Labeling with Audacity
-See [Audacity](audacity).
-
 <a name="tools"></a>
 # Core Sound Command Line Tools
 
@@ -86,11 +53,11 @@ The following tools, in rough order of usage, are available from the aisp-core p
 * [train](train) - trains a model local or remotely on local sounds or those stored in a server.
 * [classify](classify) - enables classification of a sound against a trained model. Can be run as a server or continuous  sound monitor.
 * [audacity2metadata](audacity2metadata) - converts Audacity label files to metadata format used by the tool.s 
-* [capture](capture) - records sounds from the environment and stores them locally or in a server.
+* [label](label) - label sound files using a pre-trained model. 
 * [ls-models](ls-models) - list the model identifiers recognized by the other command line tools.
+* [capture](capture) - records sounds from the environment and stores them locally or in a server.
 * cut-sounds - extracts fixed size segments from 1 or more sound files.
 * model-info - loads a model from disk and displays its contents.
-
 
 <a name="TrainClassifyExample"></a>
 ### Train/Classify Example
