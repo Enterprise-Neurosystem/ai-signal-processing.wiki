@@ -1,6 +1,6 @@
 ## Evaluating models 
 Once a data set has been labeled [see [Labeling][Labeling), one or more models may be evaluated for accuracy using the [evaluate](evaluate) tool.
-Evaluation uses K-fold cross [validation](https://en.wikipedia.org/wiki/Cross-validation_(statistics)) in which the data set is randomly 
+Evaluation uses [K-fold cross validation](https://en.wikipedia.org/wiki/Cross-validation_(statistics)) in which the data set is randomly 
 divided into K folds or partitions, K-1 folds are used to train the model and the held out partition is used as a test set to determine accuracy.
 K combinations of K-1 and held out data are iteratively trained and tested, with results from each held out fold averaged to produce an
 averaged set of accuracy numbers.  Accuracy of the model is identified by a [confusion matrix](https://en.wikipedia.org/wiki/Confusion_matrix)
