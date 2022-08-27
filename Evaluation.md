@@ -54,10 +54,10 @@ Label: class, 395 samples, 3 value(s), 00:01:38.750 hr:min:sec
   Value: click, 24 samples, 00:00:6.000 hr:min:sec
   Value: voice, 83 samples, 00:00:20.750 hr:min:sec
 ```
-Padding is not done when the remaindered clip is less than half the requested length.  
+Padding is not done when the remaindered clip is less than half the requested length.
 This has improved the numbers, but ideally, there would be an even number of samples across each label value.
-When this is not available, balancing of the data can be done for both evaluation and training.  
-For evaluation, the -kfoldBalance option is used (see -balance-with option for the train tool).  
+When this is not available, balancing of the data can be done for both evaluation and training.
+For evaluation, the -kfoldBalance option is used (see -balance-with option for the train tool).
 So to evaluate our model,
 ```bash
 % evaluate -model lpknn -sounds metadata.csv -clipLen 250 -pad duplicate -label class -cm \
@@ -101,5 +101,7 @@ Recall   :  93.922 +/- 0.6399% (micro),  83.324 +/- 6.9818% (macro)
 F1       :  93.922 +/- 0.6399% (micro),  85.432 +/- 5.4500% (macro)
 ```
 The above shows both the confusion matrices and the various precision, recall and F1 metrics.
+Note that the confusion matrix does NOT show balanced data as only the K-1 training folds are
+balanced on each iteration, not the held out test set.
 At this point, you can choose to use the model as is or tune it using your JavaScript model
 definition (see [Models](Models) for how to define your own model).
