@@ -49,17 +49,17 @@ In short:
     * `sound-info -sounds metadata.csv`
     
 ## Training the First Model and Identify Labeling Errors
-After creating your first training set (sound files and metadata.csv file) and tuning your model (mymodel.js) using the `evaluate` tool,
+After creating your first training set (sound files and metadata.csv file) and tuning your model (mymodel.js) using the [evaluate](evaluate) tool,
 you will want to train your first model.  After creating this first model it can be used to help identify
 potential errors in labeling.  Errors might include missing labels, incorrect labels or problems with the size of the segments to which the labels apply.  These can be identified by
 using the initial model to classify the training data while looking for inconsistencies between what the model produces relative to the defined labeling.  This process might look
 as follows using the CLI tools
 
-First create a model and store it in `engine.cfr` (note that we use `mymo` model, a shallow model for demonstration purposes).
+First, use the [train](train) tool to create a model and store it in `engine.cfr`.
 ```bash
 train -sounds metadata.csv -clipLen 1000 -model mymodel.js -label source -output mymodel.cfr
 ```
-This trained model can then be used to classify the training data 
+This trained model can then be used to classify the training data, using the [classify](classify) tool,
 ```bash
 classify  -sounds metadata.csv -clipLen 1000 -file mymodel.cfr -compare | grep '!='
 ```
@@ -75,7 +75,7 @@ imported, have edits to the labels applied, and then re-saved.  If any modificat
 will need to be rerun (see above) to regenerate the metadata.csv file.
 
 ## Automatically Labeling New Unlabeled Data
-The [label](label} CLI tool can be help label new unlabeled data.  It uses an trained model to first label segments of a sound and then groups adjacent segments
+The [label](label) CLI tool can be help label new unlabeled data.  It uses an trained model to first label segments of a sound and then groups adjacent segments
 having the same labels.  It produces output in metadata.csv style format.  For example, to label a new sound,
 ```bash
 label -file mymodel.cfr -clipLen 1000 mynewsound.wav
