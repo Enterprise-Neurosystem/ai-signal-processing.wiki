@@ -105,12 +105,12 @@ Created mynewsound2.txt
 ```
 
 Then for each sound, open it in Audacity and import and review the associated labels file (e.g., mynewsound1.txt).  If any changes are made
-to the Audacity label files, then use the `audacity2metadata` tool to regenerate a new and improved csv label file (e.g. mynewsounds-correct.csv).
+to the Audacity label files, then use the `audacity2metadata` tool to regenerate a new and improved csv label file (e.g. mynewsounds-reviewed.csv).
 For example,
 ```bash
 for i in mynewsound*.txt; do
    wav=$(echo $i | sed -e 's/txt/wav/')
-   audacity2metadata -wav $wav -audacity $i -label source >> mynewsounds-correct.csv
+   audacity2metadata -wav $wav -audacity $i -label source >> mynewsounds-reviewed.csv
 done
 ```
 
