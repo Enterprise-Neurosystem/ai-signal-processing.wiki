@@ -1,5 +1,5 @@
 ## Models
-The toolkit comes with a number of models, both shallow and deep.  The [ls-models](ls-models) tool is used to show the available models and the details of there configuration.
+The toolkit comes with a number of models, both shallow and deep.  The [ls-models](ls-models) tool is used to show the available models and the details of the configuration for each.
 For example,
 ```bash
 % ls-models
