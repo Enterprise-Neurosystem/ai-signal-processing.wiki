@@ -2,7 +2,7 @@
 The toolkit comes with a number of models, both shallow and deep.  The [ls-models](ls-models) tool is used to show the available models and the details of there configuration.
 For example,
 ```bash
-# ls-models
+% ls-models
 C:\dev\sounds\video-tutorial>ls-models
 Loading aisp properties from file:/c:/dev/aisp/aisp.properties
 cnn
@@ -17,7 +17,7 @@ normal-dist-anomaly
 ```
 This is the list of models available in toolkit and the names of models that can be used in the other tools.  For example,
 ```bash
-train -model gmm ...
+% train -model gmm ...
 ```
 Each model, including feature extraction and model specifics,  is defined using JavaScript.  The details of the model definition can be seen
 by specifying the name of the model.  For example,
@@ -73,7 +73,7 @@ This defines a number of key aspects of feature extraction in addition to model-
 This capability enables you to customize your models by capturing this into your own JavaScript model 
 file and then using this file in training and evaluation.  For example
 ```bash
-ls-models gmm > mygmm.js
-vi mygmm.js
-train -model mygmm.js ...
+% ls-models gmm > mygmm.js
+% vi mygmm.js     # Make changes to the model definition and save
+% train -model mygmm.js ...
 ```
