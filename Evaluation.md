@@ -39,7 +39,7 @@ Label: class, 342 samples, 3 value(s), 00:01:25.500 hr:min:sec
   Value: click, 5 samples, 00:00:1.250 hr:min:sec
   Value: voice, 76 samples, 00:00:19.000 hr:min:sec
 ```
-Note that we only have 5 clicks relative which is relatively small compared to the other label values. 
+Note that we only have 5 clicks which is relatively small compared to the other label values. 
 This can partially be addressed by padding clips that are too short with duplicate data, as follows:
 ```bash
 % sound-info -sounds metadata.csv -clipLen 250 -pad duplicate
