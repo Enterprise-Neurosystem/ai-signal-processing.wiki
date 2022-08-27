@@ -7,21 +7,19 @@ to store the trained model in the file system for later use by the [classify](cl
 
 Starting with our sample data set,
 ```
-sound-info -sounds metadata.csv -clipLen 250 -pad duplicate
+sound-info -sounds metadata.csv -clipLen 250 -pad duplicate -clipShift 125
 Loading aisp properties from file:/c:/dev/aisp/aisp.properties
 
 
-Loading sounds from [metadata.csv]
-Sounds will be clipped every 250 msec into 250 msec clips (padding=DuplicatePad)
-Total: 395 samples, 1 label(s), 00:01:38.750 hr:min:sec
-Label: class, 395 samples, 3 value(s), 00:01:38.750 hr:min:sec
-  Value: ambient, 288 samples, 00:01:12.000 hr:min:sec
-  Value: click, 24 samples, 00:00:6.000 hr:min:sec
-  Value: voice, 83 samples, 00:00:20.750 hr:min:sec 
+Loading sounds from [.]
+Sounds will be clipped every 125 msec into 250 msec clips (padding=DuplicatePad)
+Total: 736 samples, 1 label(s), 00:03:4.000 hr:min:sec
+Label: class, 736 samples, 3 value(s), 00:03:4.000 hr:min:sec
+  Value: ambient, 549 samples, 00:02:17.250 hr:min:sec
+  Value: click, 28 samples, 00:00:7.000 hr:min:sec
+  Value: voice, 159 samples, 00:00:39.750 hr:min:sec
 ```
-When training, it is generally desirable to balance the data (that is, the same number of samples for each label value).  This
-can be achieved with the -balance-with option to the [train](train) tool.  So to train out model,
-
+When training, it is generally desirable to balance the data (that is, the same number of samples for each label value).
 We can use the -balance-with option to balance the data for training our customized JavaScript-defined model in mylpknn.js,
 ```bash
 % train -model mylpknn.js -sounds . -clipLen 250 -pad duplicate -clipShift 125 -label class \
