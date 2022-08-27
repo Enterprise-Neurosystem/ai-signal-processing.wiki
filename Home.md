@@ -7,7 +7,7 @@ Welcome to the acoustic-analyzer wiki! Information is organized as follows:
    * [Models](Models)
    * [Evaluation](Evaluation)
    * [Training](Training)
-   * [Model Use and Deployment](ModelUse)
+   * [Model Use and Deployment](Classify)
 * [Training Videos](Videos) 
 * Additional Run-time Configuration
     * [AISP Configuration Properties](AISPProperties)
