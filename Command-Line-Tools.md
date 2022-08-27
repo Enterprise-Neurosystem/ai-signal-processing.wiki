@@ -1,23 +1,7 @@
 # Table Of Contents
-* [Training Videos](#video)
 * [Installation](#installation)
 * [Command Line Tools](#tools)
-    * [Train Classify Example](#TrainClassifyExample)
-    * [Model Evaluation Example](#ModelEvalExample)
-* [JavaScript-defined Models](https://github.ibm.com/asset-development-coc/acoustic-analyzer/wiki/Java-Script-Models)
 
-# Training Videos
-<a name="video"></a>
-The following _videos_ are available (you may need to download them to view them).
-1. <a href="video/AISP-Install.mp4">Installation</a>
-1. <a href="video/AISP-Audacity.mp4">Using Audacity to label sounds</a>
-1. <a href="video/AISP-Evaluate.mp4">Model evaluation</a>
-1. <a href="video/AISP-Train.mp4">Model training</a>
-1. <a href="video/AISP-Classify.mp4">Classifying sounds</a>
-1. <a href="video/AISP-Classify-Server.mp4">Classify server</a>
-
-If you you would like to follow along in these videos with the same sounds, you will first need to build and setup the CLI runtime (see below) and download
-the [zip file](video/video-tutorial.zip) of sounds that are used in the videos.
 
 <a name="installation"></a>
 # Installation

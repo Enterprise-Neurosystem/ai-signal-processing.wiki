@@ -5,27 +5,6 @@ an associated acoustic signature) and a set of _accurate_ labels assigned to tho
 over time by incorporating new labeled sounds to provide broader coverage of the environment being monitored and thus a better model.  Each of these is covered below, but before
 going much further it is useful to review the mechanism by which sounds (wav) files are labeled. 
 
-<a name="metadata"></a>
-## Labeling Sounds Using metadata.csv
-The toolkit uses a simple comma-separated value (CSV) file to assign labels, and optionally other metadata using tags, to .wav files found in the file system.  The file is typically named metadata.csv and is usually in the same directory as the sounds, although this is not a requirement.  For example,
-
-<img src="images/MetadataDir.JPG">
-
-and the contents of the metadata.csv file as follows:
-
-```
-CarEngine.wav,source=engine;status=normal,
-Compressor.wav,source=compressor;status=normal,
-Machine.wav,source=machine;status=normal,
-OneCylinderEngine.wav[100-1000],source=engine;status=abnormal,
-```
-Formally, the format is as follows:
-* There is no header (although earlier versions used one).
-* Column 1 - contains the name of the wav file.  If relative, then the file is located relative to the location of the metadata.csv file.  Optionally, a segment of the referenced file may be specified using start and end millisecond offsets into the wav file, as shown above,  using the `[start-end]` notation.
-* Column 2- a semi-colon (;) separate list of label=value pairs specifying the name of the __label__ and its value.
-* Column 3 - a semi-colon (;) separate list of tag=value pairs specifying the name of the __tag__ and its value.  Tags are sometimes used by client applications to hold application data such as device source, start time, etc.
-
-Any of the command line tools that read labeled sounds from the file system, generally require a metadata.csv file to provide the labels. 
 
 ## Labeling with Audacity
 [Audacity](https://www.audacityteam.org) is an open source UI tool used to work with audio files.  Among many of its capabilities

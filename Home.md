@@ -2,13 +2,13 @@ Welcome to the acoustic-analyzer wiki! Information is organized as follows:
 * [Introduction to AI Signal Processing](Intro)
 * [Command Line Tools Installation and Overview](Command-Line-Tools)
 * Model Building and Use
-    * [Labeling](Labeling)
-    * [Advanced Labeling Techniques](Curation)
-    * [Models](Models)
-    * [Evaluation](Evaluation)
-    * [Training](Training)
-    * [Model Use and Deployment]
-
+   * [Labeling](Labeling)
+   * [Data Curation/Labeling Techniques](Curation)
+   * [Models](Models)
+   * [Evaluation](Evaluation)
+   * [Training](Training)
+   * [Model Use and Deployment](ModelUse)
+* [Training Videos](Videos) 
 * Additional Run-time Configuration
     * [AISP Configuration Properties](AISPProperties)
     * [Memory Considerations](MemoryConsiderations)
