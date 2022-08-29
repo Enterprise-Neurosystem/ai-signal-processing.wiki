@@ -1,5 +1,9 @@
-## Labeling Sounds Using metadata.csv
-The toolkit uses a simple comma-separated value (CSV) file to assign labels, and optionally other metadata using tags, to .wav files found in the file system.  The file is typically named metadata.csv and is usually in the same directory as the sounds, although this is not a requirement.  For example,
+# Labeling Sounds Using metadata.csv
+In order to build a model that can generate classification results, a model must be trained on labeled data.
+The toolkit uses a simple comma-separated value (CSV) file to assign labels, and optionally other metadata using name/value pair tags,
+to .wav files and/or segments of the .wav files.
+The file defining the labeling is typically named metadata.csv and is usually in the same directory as the sounds,
+although neither of these is a strict requirement.  For example,
 
 <img src="images/MetadataDir.JPG">
 

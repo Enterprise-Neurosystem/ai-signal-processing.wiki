@@ -2,8 +2,8 @@
 Data curation is the process of building a training data set - a set of sounds and the associated labeling for the sounds, either for a whole wav file or for one or
 more segments of a file.  Then end goal of this process is to have set of sounds files that are comprehensive, (i.e., capture all/most states of the environment that have
 an associated acoustic signature) and a set of _accurate_ labels assigned to those sound files (or segments).  In addition to creating an initial training set, a model is typically grown
-over time by incorporating new labeled sounds to provide broader coverage of the environment being monitored and thus a better model.  Each of these is covered below, but before
-going much further it is useful to review the mechanism by which sounds (wav) files are labeled. 
+over time by incorporating new labeled sounds to provide broader coverage of the environment being monitored and thus a better model.
+See [Labeling](Labeling) for a discussion of  the format used to define labels over files and segments.
 
 
 ## Labeling with Audacity
