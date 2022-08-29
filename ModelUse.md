@@ -140,3 +140,7 @@ For example, to make a request to the server using curl,
 % curl --data-binary "@voice.wav" -H "Content-Type:audio/wav" http://localhost/classifyWAV
 {"class":{"labelName":"class","labelValue":"voice","confidence":0.5349207159359615,"rankedValues":[{"labelValue":"voice","confidence":0.5349207159359615},{"labelValue":"ambient","confidence":0.2573273018006295},{"labelValue":"click","confidence":0.207751982263409},{"labelValue":"","confidence":0.0}]}}
 ```
+Please be sure to note that the classification is for the whole voice.wav file which is NOT 250 msec.  
+Not all models can classify clips of lengths that are different than the training length (e.g. neural net models dcase, neural-net, cnn).
+The knn models are able to however and so a single classification result is produced for the whole wav file.
+If/when a fixed clip length is needed, it is the responsibility of the caller to extract/provide the correct clip lengths to the server.
