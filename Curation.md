@@ -70,7 +70,7 @@ mynewsound2.wav[0-4000],source=compressor,
 mynewsound2.wav[4000-5000],source=machine, 
 ```
 
-Note that all segments are integer multiples of the clip length used. However, at this point one really needs to review the model-applied labeling
+Note that all segments are integer multiples of the clip length used. At this point one really needs to review the model-applied labeling
 to atest to the correctness.
 Simple mis-labelings can occur but also segment boundaries may need to be adjust to more accurately match correct labels.
 To review these labels in Audacity, they must be converted to Audacity-formatted label files - one for each sound file.
